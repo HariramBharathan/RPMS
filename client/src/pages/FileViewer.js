@@ -4,15 +4,15 @@ import { renderAsync } from "docx-preview";
 import { motion } from "framer-motion";
 import Navbar from "../components/Navbar";
 import { formatProjectDate } from "../utils/projectDates";
+import { buildUploadUrl } from "../config";
 
 function FileViewer() {
   const navigate = useNavigate();
   const { filename } = useParams();
   const [searchParams] = useSearchParams();
   const decodedName = decodeURIComponent(filename || "");
-  const encodedName = encodeURIComponent(decodedName);
   const ext = decodedName.split(".").pop()?.toLowerCase();
-  const fileUrl = `http://localhost:4000/uploads/${encodedName}`;
+  const fileUrl = buildUploadUrl(decodedName);
   const canPreviewPdf = ext === "pdf";
   const canPreviewDocx = ext === "docx";
   const dueDate = searchParams.get("dueDate");

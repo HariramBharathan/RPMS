@@ -1,7 +1,8 @@
 import axios from "axios";
+import { API_BASE_URL } from "../config";
 
 const instance = axios.create({
-  baseURL: "http://localhost:4000/api",
+  baseURL: API_BASE_URL,
 });
 
 // Attach token for protected routes

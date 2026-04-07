@@ -1,0 +1,7 @@
+.runlogs/
+client/build/
+client/node_modules/
+server/.env
+server/node_modules/
+server/uploads/*
+!server/uploads/.gitkeep

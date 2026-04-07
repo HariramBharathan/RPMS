@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: rpms
+    runtime: node
+    plan: free
+    buildCommand: cd server && npm install && cd ../client && npm install && CI=false GENERATE_SOURCEMAP=false npm run build
+    startCommand: cd server && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRE
+        value: 1d
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: MAX_FILE_SIZE
+        value: 5242880
+      - key: UPLOADS_DIR
+        value: /opt/render/project/src/server/uploads
