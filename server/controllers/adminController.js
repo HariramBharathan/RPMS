@@ -11,7 +11,7 @@ const {
 // Assign faculty
 exports.assignFaculty = async (req, res) => {
   try {
-    const { projectId, facultyId } = req.body;
+    const { projectId, facultyId, dueDate } = req.body;
     const faculty = await User.findById(facultyId);
 
     if (!faculty || !faculty.roles.includes("FACULTY")) {
@@ -24,6 +24,17 @@ exports.assignFaculty = async (req, res) => {
     }
 
     project.faculty = facultyId;
+    if (dueDate !== undefined) {
+      if (!dueDate) {
+        project.dueDate = null;
+      } else {
+        const parsedDueDate = new Date(dueDate);
+        if (Number.isNaN(parsedDueDate.getTime())) {
+          return res.status(400).json({ message: "Invalid due date" });
+        }
+        project.dueDate = parsedDueDate;
+      }
+    }
     project.status = "UNDER_REVIEW";
     await project.save();
 

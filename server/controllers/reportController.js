@@ -2,6 +2,13 @@ const Project = require("../models/Project");
 const ExcelJS = require("exceljs");
 const PDFDocument = require("pdfkit");
 
+const formatDueDate = (value) => {
+  if (!value) return "Not set";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Not set";
+  return date.toISOString().slice(0, 10);
+};
+
 exports.exportExcel = async (req, res) => {
   const { status } = req.query;
 
@@ -16,6 +23,7 @@ exports.exportExcel = async (req, res) => {
     { header: "Student", key: "student" },
     { header: "Faculty", key: "faculty" },
     { header: "Title", key: "title" },
+    { header: "Due Date", key: "dueDate" },
     { header: "Status", key: "status" }
   ];
 
@@ -24,6 +32,7 @@ exports.exportExcel = async (req, res) => {
       student: p.student?.name,
       faculty: p.faculty?.name,
       title: p.title,
+      dueDate: formatDueDate(p.dueDate),
       status: p.status
     });
   });
@@ -54,6 +63,7 @@ exports.exportPDF = async (req, res) => {
       .text(`Student: ${p.student?.name}`)
       .text(`Faculty: ${p.faculty?.name}`)
       .text(`Title: ${p.title}`)
+      .text(`Due Date: ${formatDueDate(p.dueDate)}`)
       .text(`Status: ${p.status}\n`);
   });
 

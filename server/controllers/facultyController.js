@@ -364,6 +364,7 @@ exports.reviewProject = async (req, res) => {
       domain: project.domain,
       abstract: project.abstract,
       file: project.file,
+      dueDate: project.dueDate,
       status,
       reviewComment: comment || "",
       reviewedAt: project.reviewedAt,

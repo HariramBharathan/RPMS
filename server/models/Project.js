@@ -8,6 +8,7 @@ const projectSchema = new mongoose.Schema({
   domain: String,
   abstract: String,
   file: String,
+  dueDate: { type: Date, default: null },
 
   status: {
     type: String,
@@ -31,6 +32,7 @@ const projectSchema = new mongoose.Schema({
       domain: String,
       abstract: String,
       file: String,
+      dueDate: Date,
       status: String,
       reviewComment: String,
       reviewedAt: Date,

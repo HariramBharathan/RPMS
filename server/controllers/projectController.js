@@ -103,6 +103,7 @@ exports.resetProject = async (req, res) => {
     project.domain = "";
     project.abstract = "";
     project.file = "";
+    project.dueDate = null;
     project.status = "DRAFT";
     project.reviewComment = "";
     project.reviewedAt = null;
